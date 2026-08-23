@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\CashMutation;
+use App\Models\Configuration;
 use App\Models\User;
 use Illuminate\Support\Carbon;
 
@@ -10,20 +11,26 @@ use Illuminate\Support\Carbon;
  * InvestmentStartDateResolver — menentukan tanggal mulai investasi user,
  * dibutuhkan untuk hitung Annualized ROE (Dashboard, Goals, Performa).
  *
- * ASUMSI REKAYASA: PRD Bab 6.10 menetapkan nilai ini disimpan di tabel
- * configurations (tanggal_deposit_pertama), namun tabel tersebut BELUM
- * dibangun. Sebagai pengganti sementara, diturunkan dari mutasi DEPOSIT
- * MANUAL paling awal (bukan yang otomatis dari Transaction/Dividend,
- * konsisten dengan CashSummaryService::modalDisetor()). WAJIB diganti
- * membaca dari configurations begitu tabel itu dibangun.
- *
- * Diekstrak dari duplikasi di DashboardController, GoalController, dan
- * PerformaController (Rule of Three, buku Bab Konsep DRY).
+ * PRIORITAS (PRD Bab 6.10):
+ * 1. Nilai eksplisit di tabel configurations (key: tanggal_deposit_pertama)
+ *    — override manual, dibaca lebih dulu jika ada.
+ * 2. Fallback: mutasi DEPOSIT MANUAL paling awal (source_type null),
+ *    konsisten dengan CashSummaryService::modalDisetor().
+ * 3. Fallback terakhir: hari ini (kalau user belum punya deposit sama
+ *    sekali).
  */
 class InvestmentStartDateResolver
 {
+    public const CONFIG_KEY = 'tanggal_deposit_pertama';
+
     public function resolve(User $user): Carbon
     {
+        $configValue = Configuration::getValue(self::CONFIG_KEY);
+
+        if ($configValue !== null) {
+            return Carbon::parse($configValue);
+        }
+
         $firstDeposit = CashMutation::where('user_id', $user->id)
             ->where('tipe', 'DEPOSIT')
             ->whereNull('source_type')

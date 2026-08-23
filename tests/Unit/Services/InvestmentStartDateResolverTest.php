@@ -80,4 +80,28 @@ class InvestmentStartDateResolverTest extends TestCase
 
         $this->assertSame('2026-02-01', $result->format('Y-m-d'));
     }
+
+        /**
+     * Konfigurasi manual di tabel configurations HARUS diprioritaskan
+     * di atas deteksi otomatis dari deposit pertama (PRD Bab 6.10).
+     */
+    public function test_manual_configuration_overrides_auto_detected_deposit(): void
+    {
+        $user = User::factory()->create();
+
+        CashMutation::factory()->for($user)->create([
+            'tanggal' => '2026-02-01',
+            'tipe' => 'DEPOSIT',
+            'saldo_kumulatif' => '1000000.00',
+        ]);
+
+        \App\Models\Configuration::setValue(
+            \App\Services\InvestmentStartDateResolver::CONFIG_KEY,
+            '2025-06-01'
+        );
+
+        $result = $this->resolver->resolve($user);
+
+        $this->assertSame('2025-06-01', $result->format('Y-m-d'));
+    }
 }

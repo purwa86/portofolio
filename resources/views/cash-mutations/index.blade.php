@@ -7,7 +7,7 @@
 
     <div class="py-12">
         <div
-            class="max-w-2xl mx-auto sm:px-6 lg:px-8"
+            class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8"
             x-data="{
                 tab: '{{ old('tipe') === 'WITHDRAW' ? 'withdraw' : (old('aksi') ? 'transaksi' : 'deposit') }}',
                 historyTab: 'kas'

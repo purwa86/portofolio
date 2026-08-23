@@ -14,10 +14,10 @@
                class="px-3 py-1 rounded-full {{ $sortBy === 'invested' ? 'bg-invest-green text-invest-bg' : 'bg-invest-surface-2 text-invest-muted' }}">
                 Invested
             </a>
-            <a href="{{ route('dashboard', ['sort' => 'ticker']) }}"
+            <!--<a href="{{ route('dashboard', ['sort' => 'ticker']) }}"
                class="px-3 py-1 rounded-full {{ $sortBy === 'ticker' ? 'bg-invest-green text-invest-bg' : 'bg-invest-surface-2 text-invest-muted' }}">
                 A-Z
-            </a>
+            </a>-->
         </div>
     </div>
 

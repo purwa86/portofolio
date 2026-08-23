@@ -1,4 +1,4 @@
-{{-- 
+{{--
     Sub view form BUY/SELL, dipakai bersama oleh create.blade.php dan
     edit.blade.php (DRY — materi-view-spasi.md: "Biasakan Memakai Sub View").
     Variabel $transaction bersifat optional; null berarti mode create.
@@ -23,7 +23,7 @@
         <select
             id="stock_id"
             name="stock_id"
-            class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+            class="mt-1 block w-full bg-invest-surface-2 border-invest-border text-invest-text rounded-md shadow-sm focus:border-invest-green focus:ring-invest-green"
             required
         >
             <option value="">-- Pilih --</option>
@@ -47,20 +47,20 @@
                     type="radio"
                     name="aksi"
                     value="BUY"
-                    class="text-green-600 focus:ring-green-500"
+                    class="bg-invest-surface-2 border-invest-border text-invest-green focus:ring-invest-green focus:ring-offset-invest-bg"
                     @checked(old('aksi', $isEdit ? $transaction->aksi->value : 'BUY') === 'BUY')
                 >
-                <span class="ml-2 text-green-700 font-medium">BUY</span>
+                <span class="ml-2 text-invest-green font-medium">BUY</span>
             </label>
             <label class="inline-flex items-center">
                 <input
                     type="radio"
                     name="aksi"
                     value="SELL"
-                    class="text-red-600 focus:ring-red-500"
+                    class="bg-invest-surface-2 border-invest-border text-invest-red focus:ring-invest-red focus:ring-offset-invest-bg"
                     @checked(old('aksi', $isEdit ? $transaction->aksi->value : null) === 'SELL')
                 >
-                <span class="ml-2 text-red-700 font-medium">SELL</span>
+                <span class="ml-2 text-invest-red font-medium">SELL</span>
             </label>
         </div>
         <x-input-error :messages="$errors->get('aksi')" class="mt-2" />
@@ -128,7 +128,7 @@
             id="keterangan"
             name="keterangan"
             rows="3"
-            class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+            class="mt-1 block w-full bg-invest-surface-2 border-invest-border text-invest-text placeholder-invest-muted rounded-md shadow-sm focus:border-invest-green focus:ring-invest-green"
         >{{ old('keterangan', $isEdit ? $transaction->keterangan : '') }}</textarea>
         <x-input-error :messages="$errors->get('keterangan')" class="mt-2" />
     </div>
@@ -138,7 +138,7 @@
             {{ $isEdit ? 'Perbarui Transaksi' : 'Simpan Transaksi' }}
         </x-primary-button>
 
-        <a href="{{ route('transactions.index') }}" class="text-sm text-gray-600 underline">
+        <a href="{{ route('transactions.index') }}" class="text-sm text-invest-muted hover:text-invest-text underline">
             Batal
         </a>
     </div>

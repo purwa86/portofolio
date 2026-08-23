@@ -21,4 +21,27 @@
             {{ $roe['roe_annualized'] >= 0 ? '+' : '' }}{{ number_format($roe['roe_annualized'], 2) }}%
         </p>
     </div>
+
+    <!--<div class="bg-invest-surface border border-invest-border rounded-lg p-4 text-center">
+        <p class="text-sm text-invest-muted">PERFORMA</p>
+        <p class="text-xl font-bold ">
+            <a href="{{ route('performa.index') }}" class="text-sm text-invest-blue hover:underline">Portofolio </a>
+        </p>
+    </div>-->
+    
+    
+</div>
+<div class="mt-4 mb-6">
+    <a href="{{ route('performa.index') }}"
+       class="block w-full bg-invest-surface border border-invest-border rounded-lg p-4 text-center hover:border-invest-blue transition">
+
+        <p class="text-sm text-invest-muted mb-2">
+            PERFORMA
+        </p>
+
+        <p class="text-lg font-semibold text-invest-blue">
+            Lihat Kinerja Portofolio →
+        </p>
+
+    </a>
 </div>

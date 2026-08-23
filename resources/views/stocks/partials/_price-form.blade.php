@@ -25,10 +25,10 @@
                 type="checkbox"
                 name="is_locked_manual"
                 value="1"
-                class="rounded border-gray-300 text-indigo-600"
+                class="rounded bg-invest-surface-2 border-invest-border text-invest-green focus:ring-invest-green focus:ring-offset-invest-bg"
                 @checked(old('is_locked_manual', $stock->stockPrice?->is_locked_manual))
             >
-            <span class="ml-2 text-sm text-gray-700">Kunci dari update otomatis</span>
+            <span class="ml-2 text-sm text-invest-muted">Kunci dari update otomatis</span>
         </label>
     </div>
 

@@ -4,8 +4,8 @@
             <h2 class="font-semibold text-xl text-invest-text leading-tight">
                 Daftar Saham
             </h2>
-            
-                href="{{ route('stocks.create') }}"
+
+            <a href="{{ route('stocks.create') }}"
                 class="inline-flex items-center px-4 py-2 bg-invest-green text-invest-bg text-sm font-medium rounded-md hover:bg-invest-green-dim"
             >
                 + Saham Baru
@@ -14,15 +14,10 @@
     </x-slot>
 
     <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-            @if (session('status'))
-                <div class="mb-4 p-4 bg-green-50 border border-green-200 text-green-700 rounded-md">
-                    {{ session('status') }}
-                </div>
-            @endif
-
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
+            
+            <div class="bg-invest-surface border border-invest-border overflow-hidden shadow-sm sm:rounded-lg p-6">
                 @include('stocks.partials._table')
             </div>
         </div>

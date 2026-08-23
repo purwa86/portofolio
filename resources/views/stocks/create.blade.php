@@ -6,8 +6,8 @@
     </x-slot>
 
     <div class="py-12">
-        <div class="max-w-2xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-invest-surface border border-invest-border overflow-hidden shadow-sm sm:rounded-lg p-6">
 
                 <form method="POST" action="{{ route('stocks.store') }}" class="space-y-6">
                     @csrf
@@ -44,7 +44,7 @@
                         <select
                             id="kategori"
                             name="kategori"
-                            class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                            class="mt-1 block w-full bg-invest-surface-2 border-invest-border text-invest-text rounded-md shadow-sm focus:border-invest-green focus:ring-invest-green"
                             required
                         >
                             <option value="SAHAM" @selected(old('kategori', 'SAHAM') === 'SAHAM')>Saham</option>
@@ -68,7 +68,7 @@
 
                     <div class="flex items-center gap-4">
                         <x-primary-button>Simpan</x-primary-button>
-                        <a href="{{ route('stocks.index') }}" class="text-sm text-gray-600 underline">
+                        <a href="{{ route('stocks.index') }}" class="text-sm text-invest-muted hover:text-invest-text underline">
                             Batal
                         </a>
                     </div>

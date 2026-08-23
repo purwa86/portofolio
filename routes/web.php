@@ -6,6 +6,7 @@ use App\Http\Controllers\DividendController;
 use App\Http\Controllers\GoalController;
 use App\Http\Controllers\PerformaController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SettingController;
 use App\Http\Controllers\StockController;
 use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Route;
@@ -30,6 +31,9 @@ Route::middleware('auth')->group(function () {
     Route::resource('dividends', DividendController::class)->except(['show']);
     Route::resource('goals', GoalController::class)->except(['show']);
     Route::get('/performa', [PerformaController::class, 'index'])->name('performa.index');
+
+    Route::get('/settings', [SettingController::class, 'edit'])->name('settings.edit');
+    Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
 });
 
 require __DIR__.'/auth.php';

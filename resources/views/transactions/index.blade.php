@@ -14,14 +14,8 @@
     </x-slot>
 
     <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-
-            @if (session('status'))
-                <div class="mb-4 p-4 bg-green-50 border border-green-200 text-green-700 rounded-md">
-                    {{ session('status') }}
-                </div>
-            @endif
-
+        <div class="max-w-7xl mmx-auto px-4 sm:px-6 lg:px-8">
+            
             <div class="bg-invest-surface border border-invest-border overflow-hidden shadow-sm sm:rounded-lg p-6">
                 @include('transactions.partials._table')
             </div>
